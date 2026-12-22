@@ -1,0 +1,35 @@
+name: Build Tweak
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com $HOME/theos
+          curl -LO https://github.com
+          unzip master.zip
+          mv sdks-master/*.sdk $HOME/theos/sdks/
+
+      - name: Build dylib
+        env:
+          THEOS: ${{ runner.env.HOME }}/theos
+        run: |
+          make package FINALPACKAGE=1
+          mkdir -p output
+          cp .theos/obj/debug/TikTokLiteBoost.dylib output/ 2>/dev/null || cp .theos/obj/TikTokLiteBoost.dylib output/
+
+      - name: Upload dylib artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TikTokLiteBoost-dylib
+          path: output/TikTokLiteBoost.dylib
