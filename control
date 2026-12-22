@@ -1,0 +1,9 @@
+Package: com.custom.tiktokliteboost
+Name: TikTokLiteBoost
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Lightweight optimization tweak for iPhone 7
+Maintainer: User
+Author: User
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
